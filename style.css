@@ -1,0 +1,131 @@
+/* 
+   Aura Audio - Estilos Avanzados y Animaciones Premium
+   (Combinado con Tailwind CSS) 
+*/
+
+/* 1. Reset Smooth Scrolling global */
+html {
+    scroll-behavior: smooth;
+}
+
+/* 2. Custom Scrollbar (Estilo macOS oscuro) */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 5px;
+    border: 2px solid #0a0a0a;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* 3. Utilidad Glassmorphism (Efecto Apple Frosted Glass) */
+.glass {
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.glass-dark {
+    background: rgba(10, 10, 10, 0.65);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 4. Intersection Observer Animations (Reveal on scroll) */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); /* Curva suave estilo iOS */
+    will-change: opacity, transform;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Delay escalonado para elementos hermanos (ej: grilla de productos) */
+.reveal.delay-100 { transition-delay: 100ms; }
+.reveal.delay-200 { transition-delay: 200ms; }
+.reveal.delay-300 { transition-delay: 300ms; }
+.reveal.delay-400 { transition-delay: 400ms; }
+
+/* 5. Hover Effect 3D para Tarjetas */
+.product-card {
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+}
+.product-card:hover {
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+
+/* 6. Efecto de Imagen de Producto (Levitación) */
+.product-image {
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.product-card:hover .product-image {
+    transform: scale(1.08) translateY(-5px);
+}
+
+/* 7. Animaciones de Toasts (Notificaciones) */
+@keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideOutRight {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(100%); opacity: 0; }
+}
+
+.toast-enter {
+    animation: slideInRight 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.toast-leave {
+    animation: slideOutRight 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 8. Botón flotante animado */
+.btn-glow {
+    position: relative;
+}
+.btn-glow::before {
+    content: '';
+    position: absolute;
+    top: -2px; left: -2px; right: -2px; bottom: -2px;
+    background: linear-gradient(45deg, #ff00cc, #3333ff, #00ffff);
+    z-index: -1;
+    border-radius: 9999px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.btn-glow:hover::before {
+    opacity: 0.5;
+    filter: blur(10px);
+}
+
+/* 9. Efecto de carga esqueleto (Skeleton) por si los productos tardan en cargar */
+@keyframes pulse-bg {
+    0% { background-color: #f3f4f6; }
+    50% { background-color: #e5e7eb; }
+    100% { background-color: #f3f4f6; }
+}
+.skeleton {
+    animation: pulse-bg 1.5s infinite;
+}
+
+/* 10. Shimmer Effect para Botón de Checkout */
+@keyframes shimmer {
+    100% {
+        transform: skewX(-12deg) translateX(250%);
+    }
+}
